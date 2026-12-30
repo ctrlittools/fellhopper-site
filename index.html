@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FellHopper</title>
+<meta name="description" content="FellHopper is a 4x4 driving game for Windows: nine vehicles, six levels, deep mud, steep hills and a winch. Free 15-minute trial, one payment, no ads.">
+<link rel="canonical" href="https://fellhopper.com/">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="theme-color" content="#14231f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FellHopper, a 4x4 driving game for Windows">
+<meta property="og:description" content="Nine vehicles, six levels, deep mud, steep hills and a winch. Free 15-minute trial.">
+<meta property="og:url" content="https://fellhopper.com/">
+<meta property="og:image" content="https://fellhopper.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"FellHopper","url":"https://fellhopper.com/","image":"https://fellhopper.com/img/share.jpg","description":"A 4x4 driving game with nine vehicles and six levels.","operatingSystem":"Windows 10, Windows 11","applicationCategory":"Game","gamePlatform":"PC","genre":["Driving","Off-road"],"offers":{"@type":"Offer","price":"2.49","priceCurrency":"GBP","url":"https://apps.microsoft.com/detail/9mzqg85lx4p0"}}</script>
+<style>
+@font-face{font-family:"Saira Condensed";font-weight:800;src:url(fonts/saira-condensed-800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Saira Condensed";font-weight:600;src:url(fonts/saira-condensed-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Saira;font-weight:100 900;src:url(fonts/saira.woff2) format("woff2");font-display:swap}
+:root{--pine:#14231f;--moss:#22392f;--snow:#fff6e6;--sun:#ff6a2b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--pine);color:var(--snow);color-scheme:dark;font:400 17px/1.55 Saira,"Segoe UI",sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:26px}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;background:var(--sun);color:var(--pine);font:800 22px/1.1 "Saira Condensed","Arial Narrow",sans-serif;text-decoration:none;border-radius:6px}
+.btn:hover{background:#ff8550}
+.go{display:flex;flex-wrap:wrap;gap:12px}.line{background:none;box-shadow:inset 0 0 0 2px var(--pine)}.line:hover{background:var(--snow)}
+.dark{background:var(--pine);color:var(--snow)}.dark:hover{background:var(--moss)}
+
+.hero{position:relative;display:flex;flex-direction:column;min-height:min(100svh,860px);color:var(--pine);background:#b9cfdd}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%}
+.hero>nav,.hero>.say{position:relative;padding-inline:max(5vw,16px)}
+nav{display:flex;align-items:center;gap:4px 28px;padding-top:14px;font:600 20px/1 "Saira Condensed","Arial Narrow",sans-serif}
+nav a{text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline}
+nav img{width:44px;height:44px;border-radius:8px}nav a:first-child{margin-right:auto;padding:0}
+.say{padding-top:clamp(16px,5vh,64px);display:grid;gap:16px;justify-items:start}
+h1{font-size:clamp(64px,11vw,150px);line-height:.9;letter-spacing:-.01em}
+.say p{font-size:clamp(18px,1.6vw,22px);line-height:1.4;font-weight:500;max-width:30ch}
+.say small{font-size:15px;font-weight:500}
+
+#video .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(24px,4vw,64px);align-items:center}
+#vb{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}#vb img,#vb iframe{width:100%;height:100%;border:0;object-fit:cover}#v{display:block;height:100%}
+#v i{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:var(--sun)}#v i::after{content:"";position:absolute;inset:26px 24px 26px 34px;background:var(--pine);clip-path:polygon(0 0,100% 50%,0 100%)}#v:hover i{background:#ff8550}
+#video .t{display:grid;gap:14px}#vt{font:600 24px/1.2 "Saira Condensed","Arial Narrow",sans-serif}
+
+#race{background:#bfe3ee;color:var(--pine)}#race .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px clamp(24px,4vw,64px);align-items:center}
+#race img{width:100%;border-radius:6px}#race .t{display:grid;gap:18px}#race ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}#race li{padding:6px 14px;background:var(--pine);color:#dff3f9;border-radius:6px;font:600 20px/1.2 "Saira Condensed","Arial Narrow",sans-serif}
+#levels{background:var(--snow);color:var(--pine)}
+.lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 16px;margin-top:32px}
+.lv figure{margin:0;grid-column:span 2}.lv figure:nth-child(-n+2){grid-column:span 3}.lv figure:last-child{grid-column:span 6}
+.lv figure:nth-child(3){grid-column:span 2}
+.lv img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}.lv figure:last-child img{aspect-ratio:21/9;object-position:50% 60%}
+figcaption{display:grid;gap:4px;padding-top:12px}
+
+.cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px;margin-top:32px}
+.cars article{display:grid;gap:8px;align-content:start}.cars img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:4px}
+.cars p{font-size:16px}
+
+#drive{background:var(--moss)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,72px);align-items:center;margin-top:40px}
+.row img{width:100%;border-radius:6px}.row:nth-of-type(odd) img{order:2}.row div{display:grid;gap:10px}
+
+#play{background:var(--sun);color:var(--pine)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,5vw,72px);margin:32px 0}
+.two b{display:block;font:800 clamp(52px,7vw,84px)/1 "Saira Condensed","Arial Narrow",sans-serif}
+.two ul{margin:12px 0 0;padding-left:1.1em}.two li{margin:4px 0;font-weight:500}
+.need{margin-top:20px;font-weight:500}
+
+footer{padding:36px max(5vw,16px) 44px}footer .in{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+footer a{padding:10px 0}footer span{margin-right:auto}
+@media(max-width:820px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}.lv figure:nth-child(n){grid-column:auto}.cars{grid-template-columns:repeat(2,minmax(0,1fr))}#video .in,#race .in{grid-template-columns:minmax(0,1fr)}.lv figure:last-child img{aspect-ratio:16/9}}
+@media(max-width:600px){nav{gap:4px 14px;font-size:18px}.hero{min-height:max(800px,calc(166vw + 170px));background:#7d9dbb}.hero picture img{inset:auto 0 0;height:auto;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%)}.lv,.cars,.row,.two{grid-template-columns:minmax(0,1fr)}.row:nth-of-type(odd) img{order:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<picture><source media="(max-width:600px)" srcset="img/hero-phone.webp"><img src="img/hero.webp" alt="A red open-sided 4x4 driving along a dirt track above the sea, with a snowy mountain behind it" fetchpriority="high"></picture>
+<nav aria-label="Main"><a href="#top" aria-label="FellHopper home"><img src="img/icon-180.png" alt="" width="44" height="44"></a><a href="#race">Race</a><a href="#levels">Levels</a><a href="#cars">Cars</a><a href="#play">Free trial</a></nav>
+<div class="say">
+<h1>FellHopper</h1>
+<p>Drive a 4x4 over mountains, mud, forest and dunes. Explore freely, or race a ghost.</p>
+<div class="go"><a class="btn dark" href="https://apps.microsoft.com/detail/9mzqg85lx4p0">Try it free on the Microsoft Store</a></div>
+<small>15-minute trial, for Windows 10 and 11. No ads.</small>
+</div>
+</header>
+<main>
+<section class="band" id="video"><div class="in">
+<div class="t"><h2>See it in motion</h2><p id="vt">Off the Road and Up the Mountain</p><p>No road, no race, no clock. Just open hills, a steep mountainside and the winch for the last part.</p><p>A new gameplay video comes out every week.<span id="new" hidden> The newest is “<span id="nt"></span>”.</span> <a href="https://www.youtube.com/channel/UCALlBcwuakYDwTVay1nQhhA">See them all on YouTube</a></p></div>
+<div id="vb"><a id="v" href="https://www.youtube.com/watch?v=Ra89fXH6nBo" aria-label="Play the video: Off the Road and Up the Mountain"><img loading="lazy" src="img/video.jpg" alt="A muddy red 4x4 heading across open grass hills towards the mountains"><i></i></a></div>
+</div></section>
+
+<section class="band" id="race"><div class="in">
+<div class="t"><h2>Race a ghost</h2><p>A see-through driver takes on the same course in the same vehicle as you. Pass every gate, watch the gap, and try to be ahead at the finish.</p>
+<ul><li>Easy</li><li>Medium</li><li>Hard</li><li>Extreme</li><li>Your own best run</li></ul>
+<p>Every level has its own race, and every vehicle keeps its own best times. The Easy ghost is in the free trial.</p></div>
+<img loading="lazy" src="img/ghost.webp" alt="A yellow buggy chasing a pale blue ghost buggy through a race gate on a cliff road, 0.6 seconds behind">
+</div></section>
+
+<section class="band" id="levels"><div class="in">
+<h2>Six places to get stuck, and get out again</h2>
+<div class="lv">
+<figure><img loading="lazy" src="img/valley.webp" alt="An olive 4x4 on a muddy valley track at golden hour"><figcaption><h3>Valley trails</h3>Rolling dirt roads between the hills. The best place to start.</figcaption></figure>
+<figure><img loading="lazy" src="img/cliff.webp" alt="An olive 4x4 on a narrow dirt road between a rock face and a deep drop"><figcaption><h3>Cliff road</h3>A narrow road along high ridges, with sheer drops beside your wheels.</figcaption></figure>
+<figure><img loading="lazy" src="img/forest.webp" alt="A green wagon wading through a forest stream"><figcaption><h3>Forest trail</h3>Streams, boulders and deep mud under tall pines.</figcaption></figure>
+<figure><img loading="lazy" src="img/hill.webp" alt="A teal pickup in the snow"><figcaption><h3>Hill climb</h3>Bend after bend, up to a snowy summit.</figcaption></figure>
+<figure><img loading="lazy" src="img/island.webp" alt="A red 4x4 high above the sea"><figcaption><h3>Mountain island</h3>From the beach to the peak, with the sea all around.</figcaption></figure>
+<figure><img loading="lazy" src="img/desert.webp" alt="An orange ATV crossing desert sand"><figcaption><h3>Desert dunes</h3>Large and small dunes, and nothing but sand to hold you.</figcaption></figure>
+</div></div></section>
+
+<section class="band" id="cars"><div class="in">
+<h2>Nine vehicles, and each one drives differently</h2>
+<div class="cars" id="cl"></div>
+</div></section>
+
+<section class="band" id="drive"><div class="in">
+<h2>When the going gets tough</h2>
+<div class="row"><img loading="lazy" src="img/winch.webp" alt="A red 4x4 pulling itself up a very steep grass slope"><div><h3>Too steep? Use the winch</h3><p>Drop into crawl gear for the rocks. When the tyres run out of grip, hook up the winch and pull yourself up.</p></div></div>
+<div class="row"><img loading="lazy" src="img/rain.webp" alt="A 4x4 with its lights on in heavy rain and mud"><div><h3>Weather changes the ground</h3><p>Rain turns the trails to deep mud and snow makes the climbs slippery. Fog hides the next bend.</p></div></div>
+<div class="row"><img loading="lazy" src="img/garage.webp" alt="The garage screen, with paint, tyre and other choices for a camouflage pickup"><div><h3>Set it up your way</h3><p>Choose paint, tyres, ride height and springs for each vehicle, from a low, firm racer to a tall, soft climber.</p></div></div>
+</div></section>
+
+<section class="band" id="play"><div class="in">
+<h2>Try it first. Pay once if you like it.</h2>
+<div class="two">
+<div><b>Free</b><h3>Trial</h3><ul><li>15 minutes of driving each time you open the game</li><li>One car, the Cragback</li><li>A small mountain island to roam, with the winch</li><li>A race to the summit against the Easy ghost</li></ul></div>
+<div><b>£2.49</b><h3>Full game</h3><ul><li>All nine vehicles and six levels, with no time limit</li><li>Garage, weather and wildlife</li><li>Harder ghosts and endless new worlds</li><li>One payment and no ads</li></ul></div>
+</div>
+<div class="go"><a class="btn dark" href="https://apps.microsoft.com/detail/9mzqg85lx4p0">Get it on the Microsoft Store</a></div>
+<p class="need">Needs 64-bit Windows 10 (version 1809 or later) or Windows 11. Play with a keyboard or a game controller. £2.49 is the UK price.</p>
+</div></section>
+</main>
+<footer><div class="in"><span>© 2026 FellHopper</span><a href="mailto:ctrlittools@gmail.com">ctrlittools@gmail.com</a><a href="https://ctrlittools.github.io/fellhopper-privacy/">Privacy policy</a></div></footer>
+<script>
+{
+// The nine vehicles: picture number, name, description (same words as in the game).
+const cars=[
+[0,'Cragback','Four-wheel drive, heavy and steady. The one in the free trial.'],
+[1,'Buggy','Rear-wheel drive, light and quick. Soaks up bumps, and the handbrake swings its tail out.'],
+[2,'Pickup','Four-wheel drive with a big V8. Very strong on climbs, slower in tight bends.'],
+[3,'Wagon','An expedition wagon with a roof tent. The heaviest and slowest, but mud and deep water hardly hold it back.'],
+[4,'Peatstomper','Open-sided, on very large tyres. Sits the highest and climbs over rocks, but is slow to get rolling.'],
+[5,'Screebreaker','A modern double-cab pickup. Strong and steady at speed, with plenty of pull on loose climbs.'],
+[6,'Gorsehopper','A short, light open-top on big tyres. Turns quickly, climbs well and bounces the most.'],
+[7,'Duskhauler','A long, flat-roofed four-door pickup. Heavy and calm, and it keeps pulling through mud and sand.'],
+[8,'Bogskipper','A racing ATV. Tiny, light and very quick to turn, and thrown about by every bump.']];
+document.getElementById('cl').innerHTML=cars.map(([i,n,d])=>`<article><img loading="lazy" src="img/car${i}.webp" alt="The ${n} in the game"><h3>${n}</h3><p>${d}</p></article>`).join('');
+// The featured video loads from YouTube only after a click, so nothing of YouTube's is loaded before that.
+document.getElementById('v').onclick=e=>{
+ if(!/(^|\.)fellhopper\.com$|^localhost$/.test(location.hostname)||e.ctrlKey||e.metaKey||e.shiftKey)return; // elsewhere it is a plain link
+ e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/Ra89fXH6nBo?autoplay=1&rel=0';f.title='Off the Road and Up the Mountain';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ document.getElementById('vb').replaceChildren(f)};
+// Name of the newest weekly video, from the feed that posts them to YouTube. Hidden if it can't be read.
+fetch('https://ctrlittools.github.io/fellhopper-videos/feed.xml').then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+ const n=new DOMParser().parseFromString(t,'text/xml').querySelector('item title').textContent.split('|')[0].trim();
+ if(n){document.getElementById('nt').textContent=n;document.getElementById('new').hidden=false}
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
